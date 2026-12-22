@@ -86,6 +86,21 @@ class Database:
                     error TEXT,
                     created_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS certificates (
+                    cert_id TEXT PRIMARY KEY,
+                    student_id TEXT NOT NULL,
+                    student_name TEXT NOT NULL,
+                    course_id TEXT NOT NULL,
+                    course_title TEXT NOT NULL,
+                    overall_score REAL NOT NULL,
+                    semantic_score REAL NOT NULL,
+                    keyword_score REAL NOT NULL,
+                    passed INTEGER NOT NULL,
+                    topics_mastered_json TEXT NOT NULL,
+                    pdf_path TEXT,
+                    issued_at TEXT NOT NULL
+                );
                 """
             )
             conn.commit()
@@ -326,6 +341,92 @@ class Database:
                 (student_id, course_id, task, provider, model_name, mode, latency_ms, tokens_in, tokens_out, error, utc_now_iso()),
             )
             conn.commit()
+
+    def save_certificate(
+        self,
+        *,
+        cert_id: str,
+        student_id: str,
+        student_name: str,
+        course_id: str,
+        course_title: str,
+        overall_score: float,
+        semantic_score: float,
+        keyword_score: float,
+        passed: bool,
+        topics_mastered: list[str],
+        pdf_path: Optional[str],
+        issued_at: str,
+    ) -> None:
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO certificates
+                (cert_id, student_id, student_name, course_id, course_title, overall_score, semantic_score, keyword_score, passed, topics_mastered_json, pdf_path, issued_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    cert_id,
+                    student_id,
+                    student_name,
+                    course_id,
+                    course_title,
+                    overall_score,
+                    semantic_score,
+                    keyword_score,
+                    1 if passed else 0,
+                    json.dumps(topics_mastered),
+                    pdf_path,
+                    issued_at,
+                ),
+            )
+            conn.commit()
+
+    def get_certificate(self, cert_id: str, student_id: str) -> Optional[dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM certificates WHERE cert_id = ? AND student_id = ?",
+                (cert_id, student_id),
+            ).fetchone()
+            if not row:
+                return None
+            return {
+                "cert_id": row["cert_id"],
+                "student_name": row["student_name"],
+                "course_id": row["course_id"],
+                "course_title": row["course_title"],
+                "overall_score": row["overall_score"],
+                "semantic_score": row["semantic_score"],
+                "keyword_score": row["keyword_score"],
+                "passed": bool(row["passed"]),
+                "topics_mastered": json.loads(row["topics_mastered_json"]),
+                "pdf_path": row["pdf_path"],
+                "pdf_url": f"/api/certificates/{row['cert_id']}/pdf" if row["pdf_path"] else None,
+                "issued_at": row["issued_at"],
+            }
+
+    def list_certificates(self, student_id: str) -> list[dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM certificates WHERE student_id = ? ORDER BY issued_at DESC",
+                (student_id,),
+            ).fetchall()
+            return [
+                {
+                    "cert_id": r["cert_id"],
+                    "student_name": r["student_name"],
+                    "course_id": r["course_id"],
+                    "course_title": r["course_title"],
+                    "overall_score": r["overall_score"],
+                    "semantic_score": r["semantic_score"],
+                    "keyword_score": r["keyword_score"],
+                    "passed": bool(r["passed"]),
+                    "topics_mastered": json.loads(r["topics_mastered_json"]),
+                    "pdf_url": f"/api/certificates/{r['cert_id']}/pdf" if r["pdf_path"] else None,
+                    "issued_at": r["issued_at"],
+                }
+                for r in rows
+            ]
 
 
 db = Database(settings.SQLITE_DB_PATH)

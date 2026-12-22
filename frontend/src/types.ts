@@ -201,4 +201,51 @@ export interface ProgressData {
   }[];
 }
 
-export type AppView = 'dashboard' | 'courses' | 'studio' | 'qa' | 'practice';
+export interface TopicMasteryItem {
+  topic: string;
+  semantic_score: number;
+  keyword_score: number;
+  combined_score: number;
+  status: 'mastered' | 'partial' | 'missing';
+  matched_keywords: string[];
+  missing_keywords: string[];
+  source_file: string;
+  page_number: number;
+}
+
+export interface CertificateRecord {
+  cert_id: string;
+  student_name: string;
+  course_id: string;
+  course_title: string;
+  overall_score: number;
+  semantic_score: number;
+  keyword_score: number;
+  passed: boolean;
+  topics_mastered: string[];
+  pdf_url: string | null;
+  issued_at: string;
+}
+
+export interface CertificateEvalResult {
+  course_id: string;
+  course_title: string;
+  student_name: string;
+  words_count: number;
+  depth_factor: number;
+  pass_threshold: number;
+  passed: boolean;
+  overall_score: number;
+  semantic_score: number;
+  keyword_score: number;
+  semantic_engine: string;
+  feedback: string;
+  topics_mastered: string[];
+  topics_to_revise: string[];
+  matched_keywords: string[];
+  missing_keywords: string[];
+  topic_breakdown: TopicMasteryItem[];
+  certificate: CertificateRecord | null;
+}
+
+export type AppView = 'dashboard' | 'courses' | 'studio' | 'qa' | 'practice' | 'certificates';

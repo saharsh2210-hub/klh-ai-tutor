@@ -152,3 +152,10 @@ class ProgressUpdateRequest(BaseModel):
     slide_index: int = 0
     bullet_index: int = 0
     completed: bool = False
+
+
+class CertificateEvaluateRequest(BaseModel):
+    course_id: str = Field(..., min_length=1, max_length=120)
+    student_name: str = Field(default="KLH Student", min_length=2, max_length=80)
+    answer: str = Field(..., min_length=10, max_length=8000)
+

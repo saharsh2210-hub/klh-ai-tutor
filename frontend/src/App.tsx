@@ -6,6 +6,7 @@ import {
   MessageSquareText,
   ClipboardCheck,
   GraduationCap,
+  Award,
 } from 'lucide-react';
 import { api } from './api';
 import type { AppView, CourseSummary, HealthResponse, LessonPayload, ProgressData } from './types';
@@ -14,6 +15,7 @@ import { CoursesView } from './components/CoursesView';
 import { TeachingStudio } from './components/TeachingStudio';
 import { QALabView } from './components/QALabView';
 import { PracticeView } from './components/PracticeView';
+import { CertificatesView } from './components/CertificatesView';
 
 export function App() {
   const [view, setView] = useState<AppView>('dashboard');
@@ -86,6 +88,7 @@ export function App() {
     { id: 'studio', label: 'Teaching Studio', icon: Presentation },
     { id: 'qa', label: 'Course Q&A', icon: MessageSquareText },
     { id: 'practice', label: 'Practice Quiz', icon: ClipboardCheck },
+    { id: 'certificates', label: 'Certificates', icon: Award },
   ];
 
   return (
@@ -227,7 +230,7 @@ export function App() {
           />
         ) : view === 'qa' ? (
           <QALabView courses={courses} />
-        ) : (
+        ) : view === 'practice' ? (
           <PracticeView
             courses={courses}
             initialCourseId={quizCtx.courseId}
@@ -235,6 +238,8 @@ export function App() {
             initialLessonId={quizCtx.lessonId}
             onQuizCompleted={refreshProgress}
           />
+        ) : (
+          <CertificatesView courses={courses} />
         )}
       </main>
     </div>

@@ -10,6 +10,7 @@ from app.core.database import db
 from app.core.security import validate_upload
 from app.models.schemas import (
     ApiEnvelope,
+    CertificateEvaluateRequest,
     MetricsInfo,
     ModelInfo,
     ProgressUpdateRequest,
@@ -19,6 +20,7 @@ from app.models.schemas import (
     TeachGenerateRequest,
 )
 from app.services.audio_service import get_audio_capabilities
+from app.services.certificate_service import evaluate_open_recall_certificate
 from app.services.course_service import discover_courses, get_course_detail, get_course_folder
 from app.services.llm_provider import get_llm_provider
 from app.services.qa_service import answer_course_question, evaluate_course_rag, ingest_course
@@ -266,3 +268,46 @@ def read_progress():
         model=ModelInfo(provider="sqlite", name="progress", mode="offline"),
         result=data,
     )
+
+
+@router.post("/api/certificates/evaluate", response_model=ApiEnvelope)
+async def certificate_evaluate(req: CertificateEvaluateRequest):
+    try:
+        return await evaluate_open_recall_certificate(
+            course_id=req.course_id,
+            student_name=req.student_name,
+            answer=req.answer,
+            student_id=_student_id(),
+        )
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Certificate evaluation failed: {type(exc).__name__}: {exc}")
+
+
+@router.get("/api/certificates", response_model=ApiEnvelope)
+def list_certificates():
+    items = db.list_certificates(_student_id())
+    return ApiEnvelope(
+        course_id=None,
+        task="certificates_list",
+        modality="text",
+        model=ModelInfo(provider="sqlite", name="certificates", mode="offline"),
+        result={"certificates": items},
+    )
+
+
+@router.get("/api/certificates/{cert_id}/pdf")
+def download_certificate_pdf(cert_id: str):
+    record = db.get_certificate(cert_id, _student_id())
+    if not record or not record.get("pdf_path"):
+        raise HTTPException(status_code=404, detail="Certificate PDF not found.")
+    path = Path(record["pdf_path"]).resolve()
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Certificate PDF file missing on disk.")
+    return FileResponse(
+        path=str(path),
+        media_type="application/pdf",
+        filename=f"KLH_AI_Tutor_Certificate_{cert_id}.pdf",
+    )
+

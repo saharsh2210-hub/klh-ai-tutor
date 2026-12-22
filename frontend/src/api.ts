@@ -1,5 +1,7 @@
 import type {
   ApiEnvelope,
+  CertificateEvalResult,
+  CertificateRecord,
   CourseSummary,
   EvalResult,
   HealthResponse,
@@ -111,4 +113,14 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }),
+
+  evaluateCertificate: (payload: { course_id: string; student_name: string; answer: string }) =>
+    requestJson<ApiEnvelope<CertificateEvalResult>>('/api/certificates/evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  listCertificates: () =>
+    requestJson<ApiEnvelope<{ certificates: CertificateRecord[] }>>('/api/certificates'),
 };
