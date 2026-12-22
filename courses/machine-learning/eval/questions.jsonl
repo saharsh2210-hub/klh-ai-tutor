@@ -1,0 +1,10 @@
+{"question": "What is the difference between supervised learning and unsupervised learning?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 1}
+{"question": "What are the three components E, T, and P in the definition of machine learning?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 1}
+{"question": "Explain the linear regression hypothesis equation h(x) = w*x + b and residuals.", "expected_source": "ml_foundations_demo.pdf", "expected_page": 2}
+{"question": "How does Mean Squared Error compare to MAE regarding outliers?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 3}
+{"question": "What happens in gradient descent if the learning rate alpha is too large?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 4}
+{"question": "Compare batch, stochastic, and mini-batch gradient descent.", "expected_source": "ml_foundations_demo.pdf", "expected_page": 4}
+{"question": "How does the sigmoid function map scores to probabilities in logistic regression?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 5}
+{"question": "Explain the difference between L1 Lasso and L2 Ridge regularization.", "expected_source": "ml_foundations_demo.pdf", "expected_page": 6}
+{"question": "What causes overfitting and how does early stopping help?", "expected_source": "ml_foundations_demo.pdf", "expected_page": 6}
+{"question": "Define precision, recall, and F1-score using TP, FP, and FN.", "expected_source": "ml_foundations_demo.pdf", "expected_page": 7}

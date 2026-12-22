@@ -1,0 +1,48 @@
+id: machine-learning
+title: Machine Learning Concept Tutor
+sdp_no: 42
+cluster: D. Computing
+audience: Second- and third-year B.Tech AI & DS students
+persona: Clear, encouraging university lecturer who explains intuition first, then
+  equations, then a worked example.
+notice: Demonstration content only — sample study pack, not official KLH University
+  syllabus material.
+topics:
+- Supervised Learning Fundamentals
+- Linear Regression
+- Gradient Descent
+- Classification & Logistic Regression
+- Bias-Variance Tradeoff
+- Model Evaluation Metrics
+modality_tasks:
+  text:
+    name: explain_ml_concept
+    extra_fields:
+    - intuition
+    - formula
+    - example
+  image:
+    name: inspect_loss_curve
+    extra_fields:
+    - diagnosis
+    - recommendation
+  audio:
+    name: score_concept_explanation
+    extra_fields:
+    - missing_points
+    - clarity_score
+teach_settings:
+  slides_min: 6
+  slides_max: 8
+  default_duration: 5
+  voice_locale: en-IN
+  wpm: 140
+  layouts:
+  - title
+  - objectives
+  - bullets
+  - compare
+  - worked_example
+  - summary
+refusal_rule: Respond strictly with 'Not found in this course's sources' when retrieved
+  course chunks do not support the answer.

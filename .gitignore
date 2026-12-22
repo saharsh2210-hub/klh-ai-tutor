@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets
+.env
+*.env.local
+
+# Generated runtime data
+backend/data/klh_tutor.db
+backend/data/media/*
+!backend/data/media/.gitkeep
+backend/data/chroma/*
+!backend/data/chroma/.gitkeep
+backend/data/indices/*
+!backend/data/indices/.gitkeep
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --klh-navy: #0f1f40;
+  --klh-navy-soft: #1b3161;
+  --klh-maroon: #7b1224;
+  --klh-maroon-light: #9e1b32;
+  --klh-gold: #c59b2b;
+  --klh-gold-soft: #fcf6e3;
+  --klh-surface: #f4f6fa;
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--klh-surface);
+  color: #142038;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.klh-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.klh-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.klh-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(15, 31, 64, 0.22);
+  border-radius: 999px;
+}
+.klh-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,48 @@
+id: embedded-systems
+title: Embedded Systems & IoT Tutor
+sdp_no: 16
+cluster: C. Science & Engineering Labs
+audience: Second- and third-year B.Tech ECE / AI & DS students
+persona: Hands-on lab instructor who connects microcontroller registers and timing
+  rules directly to real hardware wiring.
+notice: Demonstration content only — sample study pack, not official KLH University
+  syllabus material.
+topics:
+- Microcontrollers vs Microprocessors
+- GPIO & Interrupts
+- Timers and PWM
+- UART, SPI, and I2C Protocols
+- ADC & Sensor Interfacing
+- Real-Time Operating Systems (RTOS)
+modality_tasks:
+  text:
+    name: explain_hardware_block
+    extra_fields:
+    - pins
+    - timing_constraint
+    - lab_tip
+  image:
+    name: check_circuit_diagram
+    extra_fields:
+    - wiring_issues
+    - safety_check
+  audio:
+    name: score_lab_viva
+    extra_fields:
+    - missing_points
+    - terminology_score
+teach_settings:
+  slides_min: 6
+  slides_max: 8
+  default_duration: 5
+  voice_locale: en-IN
+  wpm: 140
+  layouts:
+  - title
+  - objectives
+  - bullets
+  - compare
+  - worked_example
+  - summary
+refusal_rule: Respond strictly with 'Not found in this course's sources' when retrieved
+  course chunks do not support the answer.

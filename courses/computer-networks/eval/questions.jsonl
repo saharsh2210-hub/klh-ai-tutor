@@ -1,0 +1,10 @@
+{"question": "List the Protocol Data Units (PDUs) across the OSI/TCP-IP layers.", "expected_source": "computer_networks_demo.pdf", "expected_page": 1}
+{"question": "Which layers do hubs, switches, and routers operate at?", "expected_source": "computer_networks_demo.pdf", "expected_page": 1}
+{"question": "How many usable host addresses are in a /26 IPv4 subnet?", "expected_source": "computer_networks_demo.pdf", "expected_page": 2}
+{"question": "What are the RFC 1918 private IPv4 address ranges?", "expected_source": "computer_networks_demo.pdf", "expected_page": 2}
+{"question": "Explain the TCP three-way handshake and compare TCP vs UDP headers.", "expected_source": "computer_networks_demo.pdf", "expected_page": 3}
+{"question": "When should an application use UDP instead of TCP?", "expected_source": "computer_networks_demo.pdf", "expected_page": 3}
+{"question": "Walk through recursive DNS resolution steps when loading a website.", "expected_source": "computer_networks_demo.pdf", "expected_page": 4}
+{"question": "How does HTTP/3 improve upon HTTP/2 and HTTP/1.1?", "expected_source": "computer_networks_demo.pdf", "expected_page": 4}
+{"question": "Compare OSPF and BGP in terms of scope and algorithm.", "expected_source": "computer_networks_demo.pdf", "expected_page": 5}
+{"question": "How does TLS combine asymmetric and symmetric cryptography?", "expected_source": "computer_networks_demo.pdf", "expected_page": 6}

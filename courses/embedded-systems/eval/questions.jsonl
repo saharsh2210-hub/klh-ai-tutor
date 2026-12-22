@@ -1,0 +1,10 @@
+{"question": "What is the difference between a microcontroller and a microprocessor?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 1}
+{"question": "How does Harvard architecture differ from Von Neumann architecture?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 1}
+{"question": "Why are pull-up or pull-down resistors needed on GPIO inputs?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 2}
+{"question": "Why should shared variables modified inside an ISR be declared volatile?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 2}
+{"question": "How is PWM duty cycle defined and what is the average voltage at 25% of 3.3V?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 3}
+{"question": "Compare UART, SPI, and I2C in terms of wires and typical use cases.", "expected_source": "embedded_systems_demo.pdf", "expected_page": 4}
+{"question": "Why does I2C require pull-up resistors on SDA and SCL?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 4}
+{"question": "What is the step size of a 12-bit ADC with a 3.3V reference?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 5}
+{"question": "State the Nyquist-Shannon sampling theorem to avoid aliasing.", "expected_source": "embedded_systems_demo.pdf", "expected_page": 5}
+{"question": "What is the difference between hard and soft real-time systems and what does a watchdog timer do?", "expected_source": "embedded_systems_demo.pdf", "expected_page": 6}

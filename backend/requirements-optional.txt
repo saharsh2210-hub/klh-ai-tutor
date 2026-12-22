@@ -1,0 +1,6 @@
+# Optional heavyweight RAG dependencies for vector embeddings & ChromaDB.
+# When installed, KLH-AI Tutor automatically activates Sentence Transformers + ChromaDB.
+# Otherwise, it transparently falls back to its built-in TF-IDF/BM25 hybrid retriever.
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+scikit-learn>=1.5.0
