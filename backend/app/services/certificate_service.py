@@ -165,10 +165,10 @@ def _generate_certificate_pdf(
     page.draw_rect(pymupdf.Rect(62, 34, 70, 561), color=None, fill=C_PEACH)
 
     # Top brand header pill
-    page.draw_rect(pymupdf.Rect(306, 62, 566, 94), color=C_TURQUOISE, fill=C_CERULEAN_DEEP, width=1.2)
+    page.draw_rect(pymupdf.Rect(296, 62, 576, 94), color=C_TURQUOISE, fill=C_CERULEAN_DEEP, width=1.2)
     page.insert_textbox(
-        pymupdf.Rect(306, 69, 566, 94),
-        "KLH-AI TUTOR  •  MASTERY CERTIFICATE",
+        pymupdf.Rect(296, 70, 576, 92),
+        "KLH-AI TUTOR  |  MASTERY CERTIFICATE",
         fontsize=10.5,
         fontname="hebo",
         color=C_TURQUOISE,
@@ -177,9 +177,9 @@ def _generate_certificate_pdf(
 
     # Title
     page.insert_textbox(
-        pymupdf.Rect(95, 112, 778, 162),
+        pymupdf.Rect(85, 108, 787, 168),
         "Certificate of Course Mastery",
-        fontsize=34,
+        fontsize=31,
         fontname="hebo",
         color=C_ORCHID,
         align=pymupdf.TEXT_ALIGN_CENTER,
@@ -188,7 +188,7 @@ def _generate_certificate_pdf(
 
     # Subtitle
     page.insert_textbox(
-        pymupdf.Rect(95, 180, 778, 206),
+        pymupdf.Rect(95, 178, 778, 206),
         "THIS CERTIFIES THAT",
         fontsize=11,
         fontname="hebo",
@@ -198,9 +198,9 @@ def _generate_certificate_pdf(
 
     # Student Name
     page.insert_textbox(
-        pymupdf.Rect(95, 210, 778, 260),
+        pymupdf.Rect(95, 208, 778, 266),
         student_name,
-        fontsize=30,
+        fontsize=28,
         fontname="hebo",
         color=C_INK,
         align=pymupdf.TEXT_ALIGN_CENTER,
@@ -219,7 +219,7 @@ def _generate_certificate_pdf(
 
     # Course Title
     page.insert_textbox(
-        pymupdf.Rect(95, 310, 778, 352),
+        pymupdf.Rect(95, 308, 778, 354),
         course_title,
         fontsize=22,
         fontname="hebo",
@@ -227,7 +227,7 @@ def _generate_certificate_pdf(
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
     page.insert_textbox(
-        pymupdf.Rect(95, 346, 778, 368),
+        pymupdf.Rect(95, 346, 778, 370),
         f"Cluster: {cluster}",
         fontsize=10.5,
         fontname="helv",
@@ -242,10 +242,10 @@ def _generate_certificate_pdf(
         (552, "KEYWORD COVERAGE", f"{keyword_score:.1f}%", C_PEACH),
     ]
     for x, label, val, accent in cards:
-        page.draw_rect(pymupdf.Rect(x, 386, x + 162, 452), color=accent, fill=(1, 1, 1), width=1.6)
-        page.draw_rect(pymupdf.Rect(x, 386, x + 162, 393), color=None, fill=accent)
+        page.draw_rect(pymupdf.Rect(x, 384, x + 162, 456), color=accent, fill=(1, 1, 1), width=1.6)
+        page.draw_rect(pymupdf.Rect(x, 384, x + 162, 391), color=None, fill=accent)
         page.insert_textbox(
-            pymupdf.Rect(x, 400, x + 162, 420),
+            pymupdf.Rect(x, 398, x + 162, 418),
             label,
             fontsize=8.5,
             fontname="hebo",
@@ -253,9 +253,9 @@ def _generate_certificate_pdf(
             align=pymupdf.TEXT_ALIGN_CENTER,
         )
         page.insert_textbox(
-            pymupdf.Rect(x, 417, x + 162, 448),
+            pymupdf.Rect(x, 414, x + 162, 454),
             val,
-            fontsize=21,
+            fontsize=20,
             fontname="hebo",
             color=accent,
             align=pymupdf.TEXT_ALIGN_CENTER,
@@ -263,14 +263,14 @@ def _generate_certificate_pdf(
 
     # Mastered topics line
     mastered_line = (
-        "Verified Topics: " + "  •  ".join(topics_mastered[:5])
+        "Verified Topics: " + "  |  ".join(topics_mastered[:4])
         if topics_mastered
         else "Verified via Hybrid Semantic + Keyword Course Recall"
     )
     page.insert_textbox(
-        pymupdf.Rect(105, 470, 767, 496),
+        pymupdf.Rect(90, 470, 782, 506),
         mastered_line,
-        fontsize=9.5,
+        fontsize=9.2,
         fontname="helv",
         color=C_CERULEAN_DEEP,
         align=pymupdf.TEXT_ALIGN_CENTER,
