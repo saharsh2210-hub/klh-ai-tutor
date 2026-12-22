@@ -18,6 +18,8 @@ from typing import Any
 
 from app.core.config import settings
 
+INDEX_VERSION = 2
+
 STOP_WORDS = {
     "a", "an", "the", "is", "are", "was", "were", "be", "been", "being", "of", "to",
     "in", "on", "for", "with", "as", "by", "at", "from", "or", "and", "not", "this",
@@ -26,14 +28,52 @@ STOP_WORDS = {
     "when", "why", "how", "about", "into", "over", "after", "before", "between",
     "explain", "define", "describe", "tell", "me", "give", "course", "topic",
     "use", "used", "using", "their", "they", "them", "we", "our", "your", "you",
+    "please", "simply", "simple", "words", "mean", "meaning", "work", "works",
+    "working", "type", "types", "kind", "kinds", "help", "understand", "show",
+    "list", "difference", "compare", "make", "makes", "much", "many", "also",
+    "just", "very", "more", "most", "some", "any", "all", "get", "know",
 }
 
 TOKEN_RE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_+./-]*")
 
 
+def stem_token(tok: str) -> str:
+    """Lightweight deterministic suffix stemmer so debounce≈debouncing, layers≈layer, etc."""
+    if len(tok) <= 3:
+        return tok
+    if tok.endswith("ies") and len(tok) > 4:
+        return tok[:-3] + "y"
+    if tok.endswith("ing") and len(tok) > 5:
+        base = tok[:-3]
+        if len(base) >= 3 and base[-1] == base[-2]:
+            base = base[:-1]
+        return base
+    if tok.endswith("tion") and len(tok) > 6:
+        return tok[:-3] + "t"
+    if tok.endswith("ment") and len(tok) > 6:
+        return tok[:-4]
+    if tok.endswith("ed") and len(tok) > 4:
+        base = tok[:-2]
+        if len(base) >= 3 and base[-1] == base[-2]:
+            base = base[:-1]
+        return base
+    if tok.endswith("es") and len(tok) > 4 and tok[-3] in "sxzho":
+        return tok[:-2]
+    if tok.endswith("s") and not tok.endswith("ss") and len(tok) > 3:
+        return tok[:-1]
+    if tok.endswith("e") and len(tok) > 4:
+        return tok[:-1]
+    return tok
+
+
 def tokenize(text: str) -> list[str]:
     raw = [t.lower().strip("._-") for t in TOKEN_RE.findall(text)]
-    return [t for t in raw if len(t) > 1 and t not in STOP_WORDS]
+    out: list[str] = []
+    for t in raw:
+        if len(t) <= 1 or t in STOP_WORDS:
+            continue
+        out.append(stem_token(t))
+    return out
 
 
 def _check_chromadb_available() -> bool:
@@ -58,7 +98,12 @@ class LocalHybridStore:
     def _path(self, course_id: str) -> Path:
         return self.indices_dir / f"{course_id}.json"
 
-    def index_course(self, course_id: str, chunks: list[dict[str, Any]]) -> int:
+    def index_course(
+        self,
+        course_id: str,
+        chunks: list[dict[str, Any]],
+        source_signature: str = "",
+    ) -> int:
         tokenized_docs = [tokenize(c["text"]) for c in chunks]
         df: Counter[str] = Counter()
         doc_lens: list[int] = []
@@ -69,13 +114,16 @@ class LocalHybridStore:
 
         n_docs = len(chunks)
         avgdl = (sum(doc_lens) / n_docs) if n_docs else 1.0
+        # Smoothed IDF floor prevents ubiquitous course acronyms (e.g. "ml", "ip") from collapsing to 0
         idf = {
-            term: math.log((n_docs - freq + 0.5) / (freq + 0.5) + 1.0)
+            term: max(0.35, math.log((n_docs - freq + 0.5) / (freq + 0.5) + 1.0))
             for term, freq in df.items()
         }
 
         payload = {
             "course_id": course_id,
+            "index_version": INDEX_VERSION,
+            "source_signature": source_signature,
             "backend": "bm25-tfidf-local",
             "n_docs": n_docs,
             "avgdl": avgdl,
@@ -99,9 +147,22 @@ class LocalHybridStore:
         path = self._path(course_id)
         if not path.exists():
             return None
-        data = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return None
         self._cache[course_id] = data
         return data
+
+    def needs_reindex(self, course_id: str, source_signature: str) -> bool:
+        data = self.load_course(course_id)
+        if not data or not data.get("chunks"):
+            return True
+        if int(data.get("index_version", 1)) != INDEX_VERSION:
+            return True
+        if source_signature and data.get("source_signature") != source_signature:
+            return True
+        return False
 
     def stats(self, course_id: str) -> tuple[int, str]:
         data = self.load_course(course_id)
@@ -122,13 +183,11 @@ class LocalHybridStore:
         avgdl: float = float(data["avgdl"] or 1.0)
         k1, b = 1.5, 0.75
 
-        # Query TF-IDF vector norm
         q_weights = {t: (1.0 + math.log(cnt)) * idf.get(t, 0.0) for t, cnt in q_counts.items()}
         q_norm = math.sqrt(sum(w * w for w in q_weights.values())) or 1.0
 
         results: list[dict[str, Any]] = []
         raw_bm25_scores: list[float] = []
-        raw_cos_scores: list[float] = []
         scored_items: list[dict[str, Any]] = []
 
         for chunk in data["chunks"]:
@@ -140,22 +199,23 @@ class LocalHybridStore:
 
             bm25 = 0.0
             dot = 0.0
-            for t, q_cnt in q_counts.items():
+            matched_terms = 0
+            for t in q_counts:
                 freq = tf_map.get(t, 0)
                 if freq <= 0:
                     continue
-                t_idf = idf.get(t, 0.0)
+                matched_terms += 1
+                t_idf = idf.get(t, 0.35)
                 bm25 += t_idf * ((freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (dl / avgdl))))
                 d_w = (1.0 + math.log(freq)) * t_idf
                 dot += q_weights[t] * d_w
 
             d_norm = math.sqrt(
-                sum(((1.0 + math.log(cnt)) * idf.get(t, 0.0)) ** 2 for t, cnt in tf_map.items())
+                sum(((1.0 + math.log(cnt)) * idf.get(t, 0.35)) ** 2 for t, cnt in tf_map.items())
             ) or 1.0
             cosine = dot / (q_norm * d_norm)
 
             raw_bm25_scores.append(bm25)
-            raw_cos_scores.append(cosine)
             scored_items.append(
                 {
                     "chunk_id": chunk["chunk_id"],
@@ -164,25 +224,26 @@ class LocalHybridStore:
                     "text": chunk["text"],
                     "bm25": bm25,
                     "cosine": cosine,
+                    "matched_terms": matched_terms,
                 }
             )
 
         max_bm25 = max(raw_bm25_scores) if raw_bm25_scores else 1.0
         for item in scored_items:
-            norm_bm25 = (item["bm25"] / max_bm25) if max_bm25 > 0 else 0.0
-            # Blend normalized BM25 (exact keyword recall) + cosine similarity (semantic weight)
-            score = (0.55 * norm_bm25 + 0.45 * item["cosine"]) if item["bm25"] > 0 or item["cosine"] > 0 else 0.0
-            # Keep absolute signal check via cosine so irrelevant queries get low score
-            if item["cosine"] < 0.04 and item["bm25"] < 1.2:
-                score = item["cosine"]
-            item["score"] = round(float(score), 4)
+            if item["matched_terms"] == 0:
+                score = 0.0
+            else:
+                norm_bm25 = (item["bm25"] / max_bm25) if max_bm25 > 0 else 0.0
+                term_coverage = item["matched_terms"] / max(1, len(q_counts))
+                # Blend keyword coverage + BM25 + cosine so short acronyms like "ML" rank cleanly
+                score = 0.45 * norm_bm25 + 0.30 * item["cosine"] + 0.25 * term_coverage
             results.append(
                 {
                     "chunk_id": item["chunk_id"],
                     "source_file": item["source_file"],
                     "page_number": item["page_number"],
                     "text": item["text"],
-                    "score": item["score"],
+                    "score": round(float(score), 4),
                 }
             )
 
@@ -204,7 +265,7 @@ class ChromaVectorStore:
         safe = re.sub(r"[^a-zA-Z0-9_-]", "_", course_id)
         return f"klh_course_{safe}"[:63]
 
-    def index_course(self, course_id: str, chunks: list[dict[str, Any]]) -> int:
+    def index_course(self, course_id: str, chunks: list[dict[str, Any]], source_signature: str = "") -> int:
         name = self._col_name(course_id)
         try:
             self.client.delete_collection(name)
@@ -229,6 +290,10 @@ class ChromaVectorStore:
             ],
         )
         return len(chunks)
+
+    def needs_reindex(self, course_id: str, source_signature: str) -> bool:
+        cnt, _ = self.stats(course_id)
+        return cnt == 0
 
     def stats(self, course_id: str) -> tuple[int, str]:
         try:
@@ -279,10 +344,20 @@ class VectorStoreFacade:
     def active_backend(self) -> str:
         return "chromadb-sentence-transformers" if self._chroma else "bm25-tfidf-local"
 
-    def index_course(self, course_id: str, chunks: list[dict[str, Any]]) -> tuple[int, str]:
+    def index_course(
+        self,
+        course_id: str,
+        chunks: list[dict[str, Any]],
+        source_signature: str = "",
+    ) -> tuple[int, str]:
         if self._chroma:
-            return self._chroma.index_course(course_id, chunks), "chromadb-sentence-transformers"
-        return self._local.index_course(course_id, chunks), "bm25-tfidf-local"
+            return self._chroma.index_course(course_id, chunks, source_signature), "chromadb-sentence-transformers"
+        return self._local.index_course(course_id, chunks, source_signature), "bm25-tfidf-local"
+
+    def needs_reindex(self, course_id: str, source_signature: str) -> bool:
+        if self._chroma:
+            return self._chroma.needs_reindex(course_id, source_signature)
+        return self._local.needs_reindex(course_id, source_signature)
 
     def stats(self, course_id: str) -> tuple[int, str]:
         if self._chroma:

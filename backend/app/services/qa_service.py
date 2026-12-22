@@ -1,8 +1,10 @@
 """Course-specific grounded Q&A service and RAG evaluation (Hit Rate@5 & MRR)."""
 from __future__ import annotations
 
+import hashlib
 import re
 import time
+from pathlib import Path
 from typing import Any
 
 from app.core.database import db
@@ -13,23 +15,44 @@ from app.services.llm_provider import extract_json_object, get_llm_provider
 from app.services.vector_store import tokenize, vector_store
 
 REFUSAL_TEXT = "Not found in this course's sources"
-MIN_RELEVANCE_SCORE = 0.20
+MIN_RELEVANCE_SCORE = 0.16
+
+OVERVIEW_PATTERNS = re.compile(
+    r"\b(what\s+is\s+this\s+(pdf|course|chapter|document|module|notes)|"
+    r"summary\s+of\s+this\s+(pdf|course|chapter|document|module)|"
+    r"summarize\s+(this|the)\s+(pdf|course|chapter|document|notes)|"
+    r"give\s+(me\s+)?(an?\s+)?overview|"
+    r"topics?\s+covered)\b",
+    re.IGNORECASE,
+)
+
+
+def _source_signature(sources_dir: Path) -> str:
+    if not sources_dir.exists():
+        return ""
+    parts = []
+    for f in sorted(sources_dir.iterdir()):
+        if f.is_file():
+            st = f.stat()
+            parts.append(f"{f.name}:{st.st_size}:{int(st.st_mtime)}")
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def ensure_course_indexed(course_id: str) -> tuple[int, str]:
-    count, backend = vector_store.stats(course_id)
-    if count > 0:
-        return count, backend
     cdir = get_course_folder(course_id)
+    sig = _source_signature(cdir / "sources")
+    if not vector_store.needs_reindex(course_id, sig):
+        return vector_store.stats(course_id)
     chunks = extract_course_chunks(course_id, cdir / "sources")
-    return vector_store.index_course(course_id, chunks)
+    return vector_store.index_course(course_id, chunks, source_signature=sig)
 
 
 def ingest_course(course_id: str) -> tuple[int, str, int]:
     cdir = get_course_folder(course_id)
     sources_dir = cdir / "sources"
+    sig = _source_signature(sources_dir)
     chunks = extract_course_chunks(course_id, sources_dir)
-    count, backend = vector_store.index_course(course_id, chunks)
+    count, backend = vector_store.index_course(course_id, chunks, source_signature=sig)
     file_count = len([f for f in sources_dir.iterdir() if f.is_file()]) if sources_dir.exists() else 0
     return count, backend, file_count
 
@@ -84,8 +107,7 @@ def _build_extractive_answer(question: str, chunks: list[dict[str, Any]]) -> tup
         if len(chosen) >= 3:
             break
 
-    answer = " ".join(chosen)
-    return answer, citations
+    return " ".join(chosen), citations
 
 
 async def answer_course_question(course_id: str, question: str, student_id: str) -> ApiEnvelope:
@@ -93,8 +115,39 @@ async def answer_course_question(course_id: str, question: str, student_id: str)
     course = get_course_detail(course_id, get_index_stats=vector_store.stats)
     ensure_course_indexed(course.id)
 
-    raw_chunks = vector_store.search(course.id, question, top_k=5)
+    # Support meta overview queries grounded directly in the course's title, topics, and page 1 chunks
+    search_query = question
+    is_overview = bool(OVERVIEW_PATTERNS.search(question))
+    if is_overview:
+        search_query = f"{course.title} {' '.join(course.topics[:4])}"
+
+    raw_chunks = vector_store.search(course.id, search_query, top_k=5)
     retrieved = [RetrievedChunk(**c) for c in raw_chunks]
+
+    if is_overview and raw_chunks:
+        topics_str = ", ".join(course.topics) if course.topics else course.title
+        ans = (
+            f"This course pack ({course.title}) covers: {topics_str}. "
+            f"From {raw_chunks[0]['source_file']} (p. {raw_chunks[0]['page_number']}): "
+            f"{raw_chunks[0]['text'][:260].strip()}..."
+        )
+        cites = [Citation(source_file=raw_chunks[0]["source_file"], page_number=raw_chunks[0]["page_number"], quote=raw_chunks[0]["text"][:160])]
+        latency = int((time.perf_counter() - t0) * 1000)
+        return ApiEnvelope(
+            course_id=course.id,
+            task="qa",
+            modality="text",
+            notice=course.notice,
+            model=ModelInfo(provider="course-overview", name=vector_store.active_backend, mode="offline"),
+            metrics=MetricsInfo(latency_ms=latency),
+            result={
+                "answer": ans,
+                "grounded": True,
+                "suggested_topic": None,
+                "citations": [c.model_dump() for c in cites],
+                "retrieved_chunks": [r.model_dump() for r in retrieved],
+            },
+        )
 
     top_score = raw_chunks[0]["score"] if raw_chunks else 0.0
     if not raw_chunks or top_score < MIN_RELEVANCE_SCORE:
@@ -191,18 +244,17 @@ async def answer_course_question(course_id: str, question: str, student_id: str)
                     },
                 )
             except Exception:
-                pass  # fall through to clearly labeled demo fallback
+                pass
 
         err_msg = llm_resp.error
     else:
         err_msg = "GEMINI_API_KEY not configured — running clearly labelled extractive demo fallback."
 
-    # Clearly labelled extractive demo fallback (zero invented text or citations)
-    # Extra keyword overlap check prevents off-topic matches in fallback mode
+    # Check lexical overlap across ALL top 5 retrieved chunks using stemmed tokens
     q_toks = set(tokenize(question))
-    top_toks = set(tokenize(" ".join(c["text"] for c in raw_chunks[:2])))
+    top_toks = set(tokenize(" ".join(c["text"] for c in raw_chunks)))
     overlap_ratio = len(q_toks.intersection(top_toks)) / max(1, len(q_toks))
-    if overlap_ratio < 0.25:
+    if not q_toks or overlap_ratio < 0.20:
         ans, cites, grounded = REFUSAL_TEXT, [], False
     else:
         ans, cites = _build_extractive_answer(question, raw_chunks)
