@@ -40,3 +40,19 @@ app.add_middleware(
 )
 
 app.include_router(router)
+
+
+@app.get("/")
+def root():
+    return {
+        "app": settings.APP_NAME,
+        "tagline": settings.APP_TAGLINE,
+        "status": "ok",
+        "message": "KLH-AI Tutor backend is running! Open the frontend at http://localhost:5173",
+        "links": {
+            "health": "/health",
+            "docs": "/docs",
+            "courses": "/api/courses",
+            "certificates": "/api/certificates",
+        },
+    }
