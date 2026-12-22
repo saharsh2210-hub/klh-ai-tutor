@@ -75,12 +75,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 pb-8">
-      <div className="rounded-2xl border border-[#0F1F40]/12 bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-2 text-[#7B1224] text-xs font-extrabold uppercase tracking-widest">
+      <div className="rounded-2xl border border-[#24485F]/12 bg-white p-6 shadow-sm">
+        <div className="flex items-center gap-2 text-[#791E94] text-xs font-extrabold uppercase tracking-widest">
           <ClipboardCheck className="h-4 w-4" />
           Practice &amp; Mastery Check
         </div>
-        <h1 className="font-display mt-1 text-2xl font-extrabold text-[#0F1F40]">3-Question Lesson Assessment</h1>
+        <h1 className="font-display mt-1 text-2xl font-extrabold text-[#24485F]">3-Question Lesson Assessment</h1>
         <p className="mt-1 text-sm text-slate-600">
           Every question and explanation is grounded in your selected course&apos;s source documents and updates your progress report.
         </p>
@@ -113,7 +113,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <button
             onClick={handleGenerate}
             disabled={loading || !topic.trim()}
-            className="sm:col-span-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F1F40] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#7B1224] disabled:opacity-60"
+            className="sm:col-span-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#24485F] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#791E94] disabled:opacity-60"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
             Generate Quiz
@@ -122,11 +122,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       </div>
 
       {result && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C59B2B] bg-[#FCF6E3] p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#41D3BD] bg-[#E6FAF6] p-5 shadow-sm">
           <div className="flex items-center gap-3">
-            <Award className="h-10 w-10 text-[#7B1224]" />
+            <Award className="h-10 w-10 text-[#791E94]" />
             <div>
-              <div className="font-display text-xl font-extrabold text-[#0F1F40]">
+              <div className="font-display text-xl font-extrabold text-[#24485F]">
                 Score: {result.score} / {result.total} ({result.percentage}%)
               </div>
               <div className="text-xs text-slate-700">
@@ -138,7 +138,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
           <button
             onClick={handleGenerate}
-            className="rounded-xl bg-[#0F1F40] px-4 py-2 text-xs font-bold text-white hover:bg-[#7B1224]"
+            className="rounded-xl bg-[#24485F] px-4 py-2 text-xs font-bold text-white hover:bg-[#791E94]"
           >
             Try Another Set
           </button>
@@ -150,15 +150,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {questions.map((q, qIdx) => {
             const graded = result?.details.find((d) => d.question_id === q.id);
             return (
-              <div key={q.id} className="rounded-2xl border border-[#0F1F40]/12 bg-white p-5 shadow-sm space-y-3">
+              <div key={q.id} className="rounded-2xl border border-[#24485F]/12 bg-white p-5 shadow-sm space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="text-sm sm:text-[15px] font-bold text-[#0F1F40]">
-                    <span className="mr-2 rounded-md bg-[#0F1F40] px-2 py-0.5 text-xs text-[#E5C158]">
+                  <div className="text-sm sm:text-[15px] font-bold text-[#24485F]">
+                    <span className="mr-2 rounded-md bg-[#24485F] px-2 py-0.5 text-xs text-[#41D3BD]">
                       Q{qIdx + 1}
                     </span>
                     {q.question}
                   </div>
-                  <span className="shrink-0 inline-flex items-center gap-1 rounded-md bg-[#FCF6E3] px-2 py-0.5 text-[10px] font-bold text-[#7B1224]">
+                  <span className="shrink-0 inline-flex items-center gap-1 rounded-md bg-[#E6FAF6] px-2 py-0.5 text-[10px] font-bold text-[#791E94]">
                     <FileText className="h-3 w-3" />
                     {q.source_file}, p.{q.page_number}
                   </span>
@@ -167,12 +167,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="grid gap-2">
                   {q.options.map((opt, oIdx) => {
                     const chosen = answers[q.id] === oIdx;
-                    let cls = 'border-slate-200 bg-slate-50/70 hover:border-[#0F1F40]/40 text-slate-800';
+                    let cls = 'border-slate-200 bg-slate-50/70 hover:border-[#24485F]/40 text-slate-800';
                     if (graded) {
                       if (oIdx === q.correct_index) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
                       else if (chosen && oIdx !== q.correct_index) cls = 'border-red-400 bg-red-50 text-red-900';
                     } else if (chosen) {
-                      cls = 'border-[#0F1F40] bg-[#0F1F40] text-white font-semibold';
+                      cls = 'border-[#24485F] bg-[#24485F] text-white font-semibold';
                     }
                     return (
                       <button
@@ -193,7 +193,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 </div>
 
                 {graded && (
-                  <div className={`rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${graded.is_correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-[#F8ECEE] text-[#5A0E1C] border border-[#7B1224]/25'}`}>
+                  <div className={`rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${graded.is_correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-[#FDF0EC] text-[#9E3721] border border-[#791E94]/25'}`}>
                     <strong>{graded.is_correct ? 'Correct! ' : 'Explanation: '}</strong>
                     {q.explanation}
                   </div>
@@ -205,12 +205,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {!result && (
             <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-3.5">
               <span className="text-xs text-slate-500">
-                Mode: <strong className="text-[#0F1F40]">{mode}</strong> • Answer all {questions.length} questions to submit
+                Mode: <strong className="text-[#24485F]">{mode}</strong> • Answer all {questions.length} questions to submit
               </span>
               <button
                 onClick={handleSubmit}
                 disabled={!allAnswered || submitting}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#7B1224] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow hover:bg-[#93162B] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#791E94] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow hover:bg-[#5A1470] disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                 Submit Assessment

@@ -316,8 +316,8 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
   if (!activeLesson) {
     return (
       <div className="mx-auto max-w-4xl space-y-6">
-        <div className="rounded-3xl bg-gradient-to-br from-[#0F1F40] via-[#162C56] to-[#7B1224] p-7 sm:p-9 text-white shadow-xl border border-[#C59B2B]/30">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B2B]/50 bg-white/10 px-3 py-1 text-xs font-semibold text-[#F2D37A]">
+        <div className="rounded-3xl bg-gradient-to-br from-[#24485F] via-[#407899] to-[#791E94] p-7 sm:p-9 text-white shadow-xl border border-[#41D3BD]/30">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#41D3BD]/50 bg-white/10 px-3 py-1 text-xs font-semibold text-[#E6FAF6]">
             <Sparkles className="h-3.5 w-3.5" />
             Interactive AI Classroom
           </div>
@@ -328,14 +328,14 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
             Pick any discovered course pack, choose a topic, and KLH-AI Tutor will retrieve strictly from that course&apos;s sources to build a narrated 16:9 deck and downloadable PowerPoint.
           </p>
 
-          <form onSubmit={handleGenerate} className="mt-6 grid gap-4 rounded-2xl bg-white p-5 text-[#142038] shadow-lg">
+          <form onSubmit={handleGenerate} className="mt-6 grid gap-4 rounded-2xl bg-white p-5 text-[#172A38] shadow-lg">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F1F40]">Course</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#24485F]">Course</span>
                 <select
                   value={courseId}
                   onChange={(e) => setCourseId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-[#7B1224] focus:outline-none focus:ring-2 focus:ring-[#7B1224]/20"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-[#791E94] focus:outline-none focus:ring-2 focus:ring-[#791E94]/20"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -346,13 +346,13 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
               </label>
 
               <label className="space-y-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F1F40]">Topic</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#24485F]">Topic</span>
                 <input
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="Enter a course topic..."
                   list="klh-topics"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-[#7B1224] focus:outline-none focus:ring-2 focus:ring-[#7B1224]/20"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-[#791E94] focus:outline-none focus:ring-2 focus:ring-[#791E94]/20"
                 />
                 <datalist id="klh-topics">
                   {selectedCourse?.topics.map((t) => (
@@ -371,8 +371,8 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                     onClick={() => setTopic(t)}
                     className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                       topic === t
-                        ? 'border-[#7B1224] bg-[#7B1224] text-white'
-                        : 'border-slate-200 bg-slate-100 text-slate-700 hover:border-[#0F1F40]/40'
+                        ? 'border-[#791E94] bg-[#791E94] text-white'
+                        : 'border-slate-200 bg-slate-100 text-slate-700 hover:border-[#24485F]/40'
                     }`}
                   >
                     {t}
@@ -383,7 +383,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F1F40]">Learning Level</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#24485F]">Learning Level</span>
                 <div className="grid grid-cols-3 gap-2">
                   {([
                     { id: 'beginner', label: 'Beginner' },
@@ -396,7 +396,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                       onClick={() => setLevel(lv.id)}
                       className={`rounded-xl border px-2 py-2 text-xs font-semibold transition ${
                         level === lv.id
-                          ? 'border-[#0F1F40] bg-[#0F1F40] text-white'
+                          ? 'border-[#24485F] bg-[#24485F] text-white'
                           : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -407,7 +407,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F1F40]">Lesson Duration</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#24485F]">Lesson Duration</span>
                 <div className="grid grid-cols-2 gap-2">
                   {([5, 10] as const).map((d) => (
                     <button
@@ -416,7 +416,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                       onClick={() => setDuration(d)}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                         duration === d
-                          ? 'border-[#7B1224] bg-[#7B1224] text-white'
+                          ? 'border-[#791E94] bg-[#791E94] text-white'
                           : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                       }`}
                     >
@@ -437,7 +437,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
             <button
               type="submit"
               disabled={generating || !courseId || !topic.trim()}
-              className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7B1224] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#93162B] disabled:opacity-60"
+              className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#791E94] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#5A1470] disabled:opacity-60"
             >
               {generating ? (
                 <>
@@ -446,7 +446,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 text-[#E5C158]" />
+                  <Sparkles className="h-4 w-4 text-[#41D3BD]" />
                   Generate Lecture &amp; Open Teaching Studio
                 </>
               )}
@@ -460,10 +460,10 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
   return (
     <div className="flex flex-col gap-4 pb-6">
       {/* Top classroom strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0F1F40]/10 bg-white px-4 py-3 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#24485F]/10 bg-white px-4 py-3 shadow-sm">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[#0F1F40] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F0D075]">
+            <span className="rounded-md bg-[#24485F] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E6FAF6]">
               {activeLesson.course_title}
             </span>
             <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-slate-600">
@@ -476,7 +476,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
               </span>
             )}
           </div>
-          <h1 className="font-display mt-1 truncate text-base sm:text-lg font-extrabold text-[#0F1F40]">
+          <h1 className="font-display mt-1 truncate text-base sm:text-lg font-extrabold text-[#24485F]">
             {activeLesson.topic}
           </h1>
         </div>
@@ -485,16 +485,16 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
           <a
             href={activeLesson.pptx_url}
             download
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B2B] bg-[#FCF6E3] px-3.5 py-2 text-xs font-bold text-[#0F1F40] transition hover:bg-[#f7ebc5]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#41D3BD] bg-[#E6FAF6] px-3.5 py-2 text-xs font-bold text-[#24485F] transition hover:bg-[#CEF5EE]"
           >
-            <Download className="h-3.5 w-3.5 text-[#7B1224]" />
+            <Download className="h-3.5 w-3.5 text-[#791E94]" />
             Download .pptx
           </a>
           <button
             onClick={() => onStartQuiz(activeLesson.course_id, activeLesson.topic, activeLesson.lesson_id)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1F40] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#1b3161]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#24485F] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#1E3C50]"
           >
-            <ClipboardCheck className="h-3.5 w-3.5 text-[#E5C158]" />
+            <ClipboardCheck className="h-3.5 w-3.5 text-[#41D3BD]" />
             3-Q Quiz
           </button>
         </div>
@@ -531,10 +531,10 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 }}
                 className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                   i === slideIdx
-                    ? 'border-[#7B1224] bg-[#7B1224] text-white shadow-sm'
+                    ? 'border-[#791E94] bg-[#791E94] text-white shadow-sm'
                     : i < slideIdx
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-[#0F1F40]/30'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-[#24485F]/30'
                 }`}
               >
                 {i < slideIdx && <CheckCircle2 className="mr-1 inline h-3 w-3" />}
@@ -547,12 +547,12 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
 
         {/* RIGHT: Animated AI Robot Lecturer OR Raise-Hand Q&A Panel */}
         <div className="xl:col-span-4 space-y-3">
-          <div className="rounded-2xl border border-[#0F1F40]/12 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[#24485F]/12 bg-white p-4 shadow-sm">
             <RobotLecturer status={robotStatus} isSpeaking={isSpeaking} />
 
             {/* Live captions */}
-            <div className="mt-2 rounded-xl bg-[#0F1F40] p-3.5 text-white">
-              <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
+            <div className="mt-2 rounded-xl bg-[#24485F] p-3.5 text-white">
+              <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-[#41D3BD]">
                 <span>Live Narration Captions</span>
                 <span>
                   Bullet {bulletIdx + 1}/{currentSlide?.bullets.length || 1}
@@ -577,7 +577,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
                   voiceEnabled
-                    ? 'border-[#0F1F40]/20 bg-[#0F1F40]/5 text-[#0F1F40]'
+                    ? 'border-[#24485F]/20 bg-[#24485F]/5 text-[#24485F]'
                     : 'border-slate-200 bg-slate-100 text-slate-500'
                 }`}
               >
@@ -591,7 +591,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                     key={sp}
                     onClick={() => setSpeed(sp)}
                     className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${
-                      speed === sp ? 'bg-[#0F1F40] text-white' : 'text-slate-600 hover:bg-white'
+                      speed === sp ? 'bg-[#24485F] text-white' : 'text-slate-600 hover:bg-white'
                     }`}
                   >
                     {sp}x
@@ -601,7 +601,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
 
               <button
                 onClick={() => currentBullet && speakText(currentBullet.narration)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F1F40] hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#24485F] hover:bg-slate-50"
                 title="Replay current bullet narration"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -612,14 +612,14 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
 
           {/* Raise Hand Q&A Drawer */}
           {handRaised && (
-            <div className="rounded-2xl border-2 border-[#7B1224]/40 bg-white p-4 shadow-md">
+            <div className="rounded-2xl border-2 border-[#DE6449]/60 bg-white p-4 shadow-md">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-extrabold text-[#7B1224]">
+                <div className="flex items-center gap-2 text-sm font-extrabold text-[#DE6449]">
                   <Hand className="h-4 w-4" />
                   Raise Hand — Course Q&amp;A
                 </div>
                 {savedPos && (
-                  <span className="rounded-full bg-[#FCF6E3] border border-[#C59B2B]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#0F1F40]">
+                  <span className="rounded-full bg-[#E6FAF6] border border-[#41D3BD]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#24485F]">
                     Saved: S{savedPos.slide + 1} • B{savedPos.bullet + 1}
                   </span>
                 )}
@@ -630,13 +630,13 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder={`Ask about ${activeLesson.course_title}...`}
-                  className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm focus:border-[#7B1224] focus:outline-none focus:ring-2 focus:ring-[#7B1224]/20"
+                  className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm focus:border-[#791E94] focus:outline-none focus:ring-2 focus:ring-[#791E94]/20"
                 />
                 <button
                   type="button"
                   onClick={handleVoiceQuestion}
                   className={`rounded-xl border px-2.5 py-2 transition ${
-                    listening ? 'border-[#7B1224] bg-[#7B1224] text-white animate-pulse' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                    listening ? 'border-[#791E94] bg-[#791E94] text-white animate-pulse' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                   title="Ask by voice"
                 >
@@ -645,7 +645,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 <button
                   type="submit"
                   disabled={asking || !question.trim()}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#7B1224] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#93162B] disabled:opacity-60"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#791E94] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#5A1470] disabled:opacity-60"
                 >
                   {asking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </button>
@@ -663,7 +663,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                       {qaReply.mode} • {qaReply.latency}ms
                     </span>
                   </div>
-                  <p className={`text-xs sm:text-[13px] leading-relaxed ${qaReply.data.grounded ? 'text-[#142038]' : 'font-semibold text-[#7B1224]'}`}>
+                  <p className={`text-xs sm:text-[13px] leading-relaxed ${qaReply.data.grounded ? 'text-[#172A38]' : 'font-semibold text-[#791E94]'}`}>
                     {qaReply.data.answer}
                   </p>
                   {!qaReply.data.grounded && qaReply.data.suggested_topic && (
@@ -676,7 +676,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                       {qaReply.data.citations.map((c, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#0F1F40]/15 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#7B1224]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#24485F]/15 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#791E94]"
                         >
                           <FileText className="h-3 w-3" />
                           {c.source_file}, p. {c.page_number}
@@ -689,9 +689,9 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
 
               <button
                 onClick={handleResume}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F1F40] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1a3161]"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#24485F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1E3C50]"
               >
-                <Play className="h-3.5 w-3.5 text-[#E5C158]" />
+                <Play className="h-3.5 w-3.5 text-[#41D3BD]" />
                 Resume from Slide {(savedPos?.slide ?? slideIdx) + 1} • Bullet {(savedPos?.bullet ?? bulletIdx) + 1}
               </button>
             </div>
@@ -706,7 +706,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
               </p>
               <button
                 onClick={() => onStartQuiz(activeLesson.course_id, activeLesson.topic, activeLesson.lesson_id)}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#7B1224] px-4 py-2 text-xs font-bold text-white hover:bg-[#93162B]"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#791E94] px-4 py-2 text-xs font-bold text-white hover:bg-[#5A1470]"
               >
                 <ClipboardCheck className="h-3.5 w-3.5" />
                 Start 3-Question Assessment
@@ -717,16 +717,16 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
       </div>
 
       {/* BOTTOM: Classroom Control Dock */}
-      <div className="rounded-2xl border border-[#0F1F40]/15 bg-white px-4 py-3 shadow-sm">
+      <div className="rounded-2xl border border-[#24485F]/15 bg-white px-4 py-3 shadow-sm">
         {/* Progress bar */}
         <div className="mb-3 flex items-center gap-3">
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#0F1F40]/10">
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#24485F]/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0F1F40] via-[#7B1224] to-[#C59B2B] transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#24485F] via-[#791E94] to-[#41D3BD] transition-all duration-300"
               style={{ width: `${Math.round((flatPosition.done / flatPosition.total) * 100)}%` }}
             />
           </div>
-          <span className="shrink-0 text-[11px] font-bold text-[#0F1F40]">
+          <span className="shrink-0 text-[11px] font-bold text-[#24485F]">
             {flatPosition.done}/{flatPosition.total} pts
           </span>
         </div>
@@ -745,7 +745,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 setLessonEnded(false);
               }}
               disabled={slideIdx === 0 && bulletIdx === 0}
-              className="rounded-xl border border-slate-300 bg-white p-2 text-[#0F1F40] hover:bg-slate-50 disabled:opacity-40"
+              className="rounded-xl border border-slate-300 bg-white p-2 text-[#24485F] hover:bg-slate-50 disabled:opacity-40"
               title="Previous bullet"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -765,9 +765,9 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                   setIsPlaying(true);
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1F40] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow hover:bg-[#1a3161]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#24485F] px-5 py-2 text-xs sm:text-sm font-bold text-white shadow hover:bg-[#1E3C50]"
             >
-              {isPlaying ? <Pause className="h-4 w-4 text-[#E5C158]" /> : <Play className="h-4 w-4 text-[#E5C158]" />}
+              {isPlaying ? <Pause className="h-4 w-4 text-[#41D3BD]" /> : <Play className="h-4 w-4 text-[#41D3BD]" />}
               {isPlaying ? 'Pause' : handRaised ? 'Resume' : 'Play Lecture'}
             </button>
 
@@ -776,7 +776,7 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
                 stopSpeech();
                 advanceNextBullet();
               }}
-              className="rounded-xl border border-slate-300 bg-white p-2 text-[#0F1F40] hover:bg-slate-50"
+              className="rounded-xl border border-slate-300 bg-white p-2 text-[#24485F] hover:bg-slate-50"
               title="Next bullet"
             >
               <ChevronRight className="h-4 w-4" />
@@ -788,11 +788,11 @@ export const TeachingStudio: React.FC<TeachingStudioProps> = ({
               onClick={handRaised ? handleResume : handleRaiseHand}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold shadow transition ${
                 handRaised
-                  ? 'border border-[#0F1F40] bg-[#FCF6E3] text-[#0F1F40]'
-                  : 'bg-[#7B1224] text-white hover:bg-[#93162B]'
+                  ? 'border border-[#24485F] bg-[#E6FAF6] text-[#24485F]'
+                  : 'bg-[#DE6449] text-[#FFFFF2] hover:bg-[#C44B31]'
               }`}
             >
-              <Hand className="h-4 w-4 text-[#E5C158]" />
+              <Hand className="h-4 w-4 text-[#41D3BD]" />
               {handRaised ? 'Lower Hand & Resume' : 'Raise Hand'}
             </button>
 

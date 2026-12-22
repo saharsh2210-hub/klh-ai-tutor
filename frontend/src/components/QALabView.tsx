@@ -56,13 +56,13 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 pb-8">
-      <div className="rounded-2xl border border-[#0F1F40]/12 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-[#24485F]/12 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-extrabold text-[#0F1F40]">Course-Isolated Q&amp;A Lab</h1>
+            <h1 className="font-display text-2xl font-extrabold text-[#24485F]">Course-Isolated Q&amp;A Lab</h1>
             <p className="mt-1 text-sm text-slate-600">
               Retrieves top 5 passages strictly from the selected course. Unsupported questions return{' '}
-              <code className="rounded bg-[#F8ECEE] px-1.5 py-0.5 text-xs font-semibold text-[#7B1224]">
+              <code className="rounded bg-[#FDF0EC] px-1.5 py-0.5 text-xs font-semibold text-[#791E94]">
                 Not found in this course&apos;s sources
               </code>
               .
@@ -71,9 +71,9 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
           <button
             onClick={handleEval}
             disabled={evalLoading || !selectedCourse?.has_eval}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#C59B2B] bg-[#FCF6E3] px-4 py-2 text-xs font-bold text-[#0F1F40] hover:bg-[#f7ebc4] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#41D3BD] bg-[#E6FAF6] px-4 py-2 text-xs font-bold text-[#24485F] hover:bg-[#CEF5EE] disabled:opacity-50"
           >
-            {evalLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <BarChart3 className="h-3.5 w-3.5 text-[#7B1224]" />}
+            {evalLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <BarChart3 className="h-3.5 w-3.5 text-[#791E94]" />}
             Run Eval (Hit Rate@5 &amp; MRR)
           </button>
         </div>
@@ -86,7 +86,7 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
               setResponse(null);
               setEvalData(null);
             }}
-            className="sm:col-span-4 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#0F1F40]"
+            className="sm:col-span-4 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#24485F]"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -106,12 +106,12 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask a grounded question about this course..."
-              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-[#7B1224] focus:outline-none focus:ring-2 focus:ring-[#7B1224]/20"
+              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-[#791E94] focus:outline-none focus:ring-2 focus:ring-[#791E94]/20"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#7B1224] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#93162B] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#791E94] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#5A1470] disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               Ask
@@ -124,14 +124,14 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
             <button
               key={t}
               onClick={() => handleAsk(`Explain ${t}`)}
-              className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 hover:border-[#0F1F40]/40"
+              className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 hover:border-[#24485F]/40"
             >
               Explain {t}
             </button>
           ))}
           <button
             onClick={() => handleAsk('What is the campus hostel fee and bus timing?')}
-            className="rounded-full border border-[#7B1224]/30 bg-[#F8ECEE] px-3 py-1 text-xs font-semibold text-[#7B1224] hover:bg-[#f2dde0]"
+            className="rounded-full border border-[#DE6449]/50 bg-[#FDF0EC] px-3 py-1 text-xs font-semibold text-[#C44B31] hover:bg-[#F9DFD6]"
           >
             Test Out-of-Scope Refusal
           </button>
@@ -139,13 +139,13 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
       </div>
 
       {response && (
-        <div className="rounded-2xl border border-[#0F1F40]/12 bg-white p-6 shadow-sm space-y-4">
+        <div className="rounded-2xl border border-[#24485F]/12 bg-white p-6 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
                 response.data.grounded
                   ? 'bg-emerald-100 text-emerald-800'
-                  : 'bg-[#F8ECEE] text-[#7B1224]'
+                  : 'bg-[#FDF0EC] text-[#C44B31]'
               }`}
             >
               {response.data.grounded ? <ShieldCheck className="h-4 w-4" /> : <ShieldAlert className="h-4 w-4" />}
@@ -156,7 +156,7 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
             </span>
           </div>
 
-          <p className={`text-sm sm:text-base leading-relaxed ${response.data.grounded ? 'text-[#142038]' : 'font-bold text-[#7B1224]'}`}>
+          <p className={`text-sm sm:text-base leading-relaxed ${response.data.grounded ? 'text-[#172A38]' : 'font-bold text-[#C44B31]'}`}>
             {response.data.answer}
           </p>
 
@@ -171,9 +171,9 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
               {response.data.citations.map((c, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#C59B2B]/50 bg-[#FCF6E3] px-3 py-1 text-xs font-bold text-[#0F1F40]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#41D3BD]/50 bg-[#E6FAF6] px-3 py-1 text-xs font-bold text-[#24485F]"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#7B1224]" />
+                  <FileText className="h-3.5 w-3.5 text-[#791E94]" />
                   {c.source_file} • Page {c.page_number}
                 </span>
               ))}
@@ -184,7 +184,7 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
           <div className="border-t border-slate-200 pt-3">
             <button
               onClick={() => setShowChunks((s) => !s)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F1F40]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#24485F]"
             >
               {showChunks ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               Retrieved Passages ({response.data.retrieved_chunks.length})
@@ -193,11 +193,11 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
               <div className="mt-3 space-y-2">
                 {response.data.retrieved_chunks.map((ch) => (
                   <div key={ch.chunk_id} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-                    <div className="mb-1 flex items-center justify-between font-semibold text-[#7B1224]">
+                    <div className="mb-1 flex items-center justify-between font-semibold text-[#791E94]">
                       <span>
                         {ch.source_file} • Page {ch.page_number}
                       </span>
-                      <span className="font-mono text-[#0F1F40]">score: {ch.score.toFixed(4)}</span>
+                      <span className="font-mono text-[#24485F]">score: {ch.score.toFixed(4)}</span>
                     </div>
                     <p className="text-slate-600 leading-relaxed">{ch.text}</p>
                   </div>
@@ -209,20 +209,20 @@ export const QALabView: React.FC<QALabViewProps> = ({ courses }) => {
       )}
 
       {evalData && (
-        <div className="rounded-2xl border border-[#C59B2B]/50 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#41D3BD]/50 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-base font-extrabold text-[#0F1F40]">
+            <h2 className="font-display text-base font-extrabold text-[#24485F]">
               Evaluation Metrics — {selectedCourse?.title}
             </h2>
             <div className="flex gap-3">
-              <div className="rounded-xl bg-[#0F1F40] px-4 py-1.5 text-center text-white">
-                <span className="text-sm font-extrabold text-[#F0D075]">
+              <div className="rounded-xl bg-[#24485F] px-4 py-1.5 text-center text-white">
+                <span className="text-sm font-extrabold text-[#E6FAF6]">
                   {(evalData.hit_rate_at_5 * 100).toFixed(0)}%
                 </span>{' '}
                 <span className="text-[11px]">Hit Rate@5</span>
               </div>
-              <div className="rounded-xl bg-[#7B1224] px-4 py-1.5 text-center text-white">
-                <span className="text-sm font-extrabold text-[#F0D075]">{evalData.mrr.toFixed(3)}</span>{' '}
+              <div className="rounded-xl bg-[#791E94] px-4 py-1.5 text-center text-white">
+                <span className="text-sm font-extrabold text-[#E6FAF6]">{evalData.mrr.toFixed(3)}</span>{' '}
                 <span className="text-[11px]">MRR</span>
               </div>
             </div>

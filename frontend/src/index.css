@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --klh-navy: #0f1f40;
-  --klh-navy-soft: #1b3161;
-  --klh-maroon: #7b1224;
-  --klh-maroon-light: #9e1b32;
-  --klh-gold: #c59b2b;
-  --klh-gold-soft: #fcf6e3;
-  --klh-surface: #f4f6fa;
+  /* User-selected 5-color palette */
+  --pal-turquoise: #41d3bd;
+  --pal-turquoise-deep: #1e9e8b;
+  --pal-turquoise-soft: #e6faf6;
+
+  --pal-ivory: #fffff2;
+  --pal-ivory-warm: #f6f6e6;
+
+  --pal-orchid: #791e94;
+  --pal-orchid-deep: #5a1470;
+  --pal-orchid-soft: #f5ebf8;
+
+  --pal-peach: #de6449;
+  --pal-peach-deep: #c44b31;
+  --pal-peach-soft: #fdf0ec;
+
+  --pal-cerulean: #407899;
+  --pal-cerulean-deep: #24485f;
+  --pal-cerulean-ink: #172a38;
+  --pal-cerulean-soft: #ebf3f7;
 }
 
 html, body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--klh-surface);
-  color: #142038;
+  background-color: var(--pal-ivory);
+  color: var(--pal-cerulean-ink);
 }
 
 h1, h2, h3, .font-display {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.klh-glass {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .klh-scrollbar::-webkit-scrollbar {
@@ -31,7 +38,7 @@ h1, h2, h3, .font-display {
   height: 6px;
 }
 .klh-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(15, 31, 64, 0.22);
+  background: rgba(64, 120, 153, 0.3);
   border-radius: 999px;
 }
 .klh-scrollbar::-webkit-scrollbar-track {

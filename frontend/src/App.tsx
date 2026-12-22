@@ -89,26 +89,26 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6FA]">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#C59B2B]/30 bg-[#0F1F40] text-white shadow-md">
+    <div className="min-h-screen flex flex-col bg-[#FFFFF2]">
+      {/* Top Navbar — Cerulean authority with Royal Orchid & Turquoise accents */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#41D3BD]/50 bg-[#24485F] text-[#FFFFF2] shadow-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 py-3">
           <button onClick={() => setView('dashboard')} className="flex items-center gap-3 text-left">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C59B2B] bg-[#7B1224] shadow-inner">
-              <GraduationCap className="h-5 w-5 text-[#F0D075]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#41D3BD] bg-[#791E94] shadow-inner">
+              <GraduationCap className="h-5 w-5 text-[#FFFFF2]" />
             </div>
             <div>
-              <div className="font-display text-base font-extrabold tracking-tight leading-none">
-                KLH-AI <span className="text-[#E5C158]">TUTOR</span>
+              <div className="font-display text-base font-extrabold tracking-tight leading-none text-[#FFFFF2]">
+                KLH-AI <span className="text-[#41D3BD]">TUTOR</span>
               </div>
-              <div className="mt-0.5 text-[10px] font-medium tracking-wider uppercase text-slate-300">
+              <div className="mt-0.5 text-[10px] font-semibold tracking-wider uppercase text-[#E6FAF6]/80">
                 One Tutor, Every Course
               </div>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 rounded-xl bg-white/8 p-1">
+          <nav className="hidden md:flex items-center gap-1 rounded-xl bg-[#172A38]/40 p-1 border border-white/10">
             {navItems.map((item) => {
               const active = view === item.id;
               return (
@@ -117,11 +117,11 @@ export function App() {
                   onClick={() => setView(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
                     active
-                      ? 'bg-[#7B1224] text-white shadow-sm ring-1 ring-[#C59B2B]/60'
-                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#791E94] text-[#FFFFF2] shadow-sm ring-1 ring-[#41D3BD]/70'
+                      : 'text-[#FFFFF2]/80 hover:bg-white/10 hover:text-[#FFFFF2]'
                   }`}
                 >
-                  <item.icon className={`h-3.5 w-3.5 ${active ? 'text-[#F0D075]' : ''}`} />
+                  <item.icon className={`h-3.5 w-3.5 ${active ? 'text-[#41D3BD]' : ''}`} />
                   {item.label}
                 </button>
               );
@@ -134,11 +134,15 @@ export function App() {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
                   health.llm.mode === 'online'
-                    ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
-                    : 'border-amber-300/40 bg-amber-400/20 text-amber-100'
+                    ? 'border-[#41D3BD] bg-[#41D3BD]/20 text-[#E6FAF6]'
+                    : 'border-[#DE6449]/70 bg-[#DE6449]/25 text-[#FFFFF2]'
                 }`}
               >
-                <span className={`h-1.5 w-1.5 rounded-full ${health.llm.mode === 'online' ? 'bg-emerald-400' : 'bg-amber-300'}`} />
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    health.llm.mode === 'online' ? 'bg-[#41D3BD]' : 'bg-[#DE6449]'
+                  }`}
+                />
                 {health.llm.mode === 'online' ? 'Online AI' : 'Demo Fallback'}
               </span>
             )}
@@ -154,10 +158,10 @@ export function App() {
                 key={item.id}
                 onClick={() => setView(item.id)}
                 className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[11px] font-bold ${
-                  active ? 'bg-[#7B1224] text-white' : 'bg-white/10 text-slate-200'
+                  active ? 'bg-[#791E94] text-[#FFFFF2]' : 'bg-white/10 text-[#FFFFF2]/85'
                 }`}
               >
-                <item.icon className="h-3 w-3" />
+                <item.icon className={`h-3 w-3 ${active ? 'text-[#41D3BD]' : ''}`} />
                 {item.label}
               </button>
             );
@@ -168,14 +172,18 @@ export function App() {
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 pt-5">
         {loading ? (
-          <div className="flex h-64 items-center justify-center text-sm font-semibold text-[#0F1F40]">
+          <div className="flex h-64 items-center justify-center text-sm font-semibold text-[#407899]">
             Connecting to KLH-AI Tutor backend...
           </div>
         ) : error ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
+          <div className="rounded-2xl border border-[#DE6449]/40 bg-[#FDF0EC] p-6 text-sm text-[#7B2B18]">
             <strong>Backend Connection Error:</strong> {error}
             <div className="mt-2 text-xs">
-              Start FastAPI with <code className="rounded bg-white px-1.5 py-0.5 font-mono">uvicorn app.main:app --reload --port 8000</code> inside <code className="rounded bg-white px-1.5 py-0.5 font-mono">backend/</code>.
+              Start FastAPI with{' '}
+              <code className="rounded bg-white px-1.5 py-0.5 font-mono">
+                uvicorn app.main:app --reload --port 8000
+              </code>{' '}
+              inside <code className="rounded bg-white px-1.5 py-0.5 font-mono">backend/</code>.
             </div>
           </div>
         ) : view === 'dashboard' ? (
